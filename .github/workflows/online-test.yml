@@ -1,0 +1,16 @@
+name: Online 80-player test
+on:
+  push:
+    branches: ['test/80-player-online']
+permissions:
+  contents: read
+jobs:
+  online-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node load-test.mjs
